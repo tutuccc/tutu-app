@@ -33,7 +33,7 @@ async function handleHome(req,res){
 const server=http.createServer((req,res)=>{
   const host=req.headers.host;
   if(req.url.split('?')[0]==='/home'){handleHome(req,res);return;}
-  if(req.url==='/sub'){const nodes=[['tutu-app-production-468f28b9.up.railway.app','美国加利福尼亚机房'],['tutu-sg-production.up.railway.app','新加坡机房']];const links=nodes.map(([h,remark])=>`vless://${UUID}@${h}:443?encryption=none&security=tls&type=ws&host=${h}&path=%2Fws#${encodeURIComponent(remark)}`);res.end(Buffer.from(links.join('\n'),'utf8').toString('base64'));return;}
+  if(req.url==='/sub'){const nodes=[['tutu-app-production-468f28b9.up.railway.app','美国加利福尼亚机房'],['tutu-sg-production.up.railway.app','新加坡机房'],['tutu-jp.javer.pro','日本东京机房']];const links=nodes.map(([h,remark])=>`vless://${UUID}@${h}:443?encryption=none&security=tls&type=ws&host=${h}&path=%2Fws#${encodeURIComponent(remark)}`);res.end(Buffer.from(links.join('\n'),'utf8').toString('base64'));return;}
   res.end('ok');
 });
 const wss=new WebSocketServer({server,path:'/ws'});
